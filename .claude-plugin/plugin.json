@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "day-trader-architect",
   "displayName": "Day Trader Architect",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Te entrevista y arma en tu proyecto tu copiloto de day trading: plan por operación, gestor de riesgo, simulador y bitácora que aprende. Modo papel por defecto. No es asesoría financiera.",
   "author": {
     "name": "Enrique Rocha",

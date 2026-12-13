@@ -1,17 +1,14 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/hero-dark-static.svg">
-    <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="assets/hero-light-static.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Day Trader Architect: tu copiloto de trading con plan por operación, stop siempre y modo papel" src="assets/hero-dark.svg" width="100%">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-static.svg">
+    <img alt="Day Trader Architect: te entrevista y arma tu mesa de trading en papel: escáner, riesgo y tamaño antes de cada orden" src="assets/hero.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="#inicio-rápido"><img src="https://img.shields.io/badge/Claude_Code-Plugin-FA8625?style=for-the-badge&logo=claude&logoColor=white&labelColor=0A0A0B" alt="Plugin para Claude Code"></a>
+  <a href="#inicio-rápido"><img src="https://img.shields.io/badge/Claude_Code-Plugin-22C55E?style=for-the-badge&logo=claude&logoColor=white&labelColor=0A0A0B" alt="Plugin para Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-22C55E?style=for-the-badge&labelColor=0A0A0B" alt="Licencia MIT"></a>
-  <a href="README.md"><img src="https://img.shields.io/badge/Idioma-Espa%C3%B1ol-FA8625?style=for-the-badge&labelColor=0A0A0B" alt="Español"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/Idioma-Espa%C3%B1ol-22C55E?style=for-the-badge&labelColor=0A0A0B" alt="Español"></a>
   <a href="README.en.md"><img src="https://img.shields.io/badge/Lang-English-0A0A0B?style=for-the-badge&labelColor=0A0A0B" alt="English"></a>
 </p>
 
@@ -48,6 +45,11 @@ financiera y no promete ganancias.
 
 `ZZAA` es un símbolo ficticio: la demo usa los datos de ejemplo que trae el plugin, y los números son los que
 imprimen los scripts con esos datos.
+
+<p align="center"><img src="assets/conversacion.svg" alt="Conversación de ejemplo con Day Trader Architect" width="100%"></p>
+
+<details>
+<summary>Ver la conversación como texto</summary>
 
 ```text
 Tú        /day-trader-architect:empezar
@@ -131,6 +133,8 @@ Claude    (el hook anota tu sello; la guardia te pide aprobar; apruebas)
           Anotada en tu cuaderno de papel. ¿Te pongo las alertas del plan?
 ```
 
+</details>
+
 ## Inicio rápido
 
 En tu terminal:
@@ -145,9 +149,16 @@ O dentro de Claude Code: `/plugin marketplace add soyenriquerocha/day-trader-arc
 Después abre **la carpeta de tu proyecto** en Claude Code y escribe `/day-trader-architect:empezar`, o dilo en palabras normales:
 «ármame mi copiloto de trading». La entrevista toma unos minutos.
 
+<p align="center"><img src="assets/como-funciona.svg" alt="Cómo funciona Day Trader Architect en 5 pasos: entrevista, plan, tu sí, tu agente y mejora semanal" width="100%"></p>
+
 ## Qué te arma
 
 Todo queda en tu proyecto, nunca dentro del plugin:
+
+<p align="center"><img src="assets/tu-agente.svg" alt="La carpeta que arma Day Trader Architect en tu proyecto" width="100%"></p>
+
+<details>
+<summary>Ver el árbol como texto</summary>
 
 ```
 CLAUDE.md                               quién eres, tus límites duros, las reglas y qué skill usar cuándo
@@ -164,12 +175,19 @@ ESTADO.md                               qué se hizo, qué sigue y qué se decid
 env.example                             la lista de llaves, vacía y comentada
 ```
 
+</details>
+
 - **`CLAUDE.md`** es la hoja que Claude lee cada vez que abres la carpeta. Menos de 200 líneas.
 - **`memoria/`** es la libreta de tu agente. Tú la puedes leer y cambiar cuando quieras.
 - **`trabajo/`** guarda cada sesión con un recibo: qué se planeó, de dónde salió cada dato y a qué hora.
 - **`memoria/limites.json`** son tus límites de riesgo: los scripts los leen en cada paso y el agente nunca los afloja.
 
 ## Skills
+
+<p align="center"><img src="assets/skills.svg" alt="Las skills de Day Trader Architect: lo que dices y lo que pasa" width="100%"></p>
+
+<details>
+<summary>Ver la tabla de skills</summary>
 
 | Lo que dices | Lo que pasa |
 |---|---|
@@ -187,6 +205,8 @@ env.example                             la lista de llaves, vacía y comentada
 | «¿Qué han operado los congresistas?» | `congreso` lee las divulgaciones públicas de la Cámara de Representantes y te dice con cuánto retraso salieron |
 | «¿Cómo me fue esta semana?» | `evolucionar` mide tu R por setup y propone ajustes; aplica con tu «sí» |
 | «Quiero usarlo sin el plugin» | `exportar` copia las skills a tu proyecto (`.claude/skills/`) |
+
+</details>
 
 Casi todas las skills funcionan solas, aunque no hayas hecho la entrevista (con datos de ejemplo o con lo que le pases). `riesgo` y `ticket` no: necesitan tus límites (`memoria/limites.json`), así que primero va `empezar`.
 
@@ -220,6 +240,8 @@ El conector MCP de Alpaca (`uvx alpaca-mcp-server==2.4.1`, versión fija) es opc
 `env.example` dice de dónde sale cada llave. Cópialo como `.env` y llénalo tú.
 
 ## Cómo te cuida
+
+<p align="center"><img src="assets/guardia.svg" alt="Cada acción pasa por la guardia: pasa, te pregunta o se niega" width="100%"></p>
 
 - **Modo papel por defecto.** Tu agente arranca con dinero de práctica y un cuaderno local. Pasar a dinero real lo
   haces tú, a mano, conectando tu broker; el agente nunca toca ese interruptor.

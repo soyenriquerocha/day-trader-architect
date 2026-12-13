@@ -3,6 +3,16 @@
 Todo cambio que notes va aquí, en español y en palabras simples. Formato:
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones [semver](https://semver.org/lang/es/).
 
+## [1.0.1] · 2026-12-13
+
+### Cambiado
+- Portada nueva con el estilo del Maratón Claude 2026: el nombre del producto en grande («Day Trader Architect»), el color
+  de la herramienta, los íconos 3D y el monito de tododeia. Una sola portada sirve para tema claro y oscuro, con versión
+  quieta para quien pidió menos movimiento.
+- El README ahora explica con imágenes: la conversación de ejemplo, cómo funciona en 5 pasos, la carpeta que te arma,
+  las skills en tarjetas y qué hace la guardia. El texto original sigue ahí, plegado debajo de cada imagen.
+- `assets/social-preview.png` nuevo, a partir de la portada.
+
 ## [1.0.0] · 2026-12-12
 
 ### Agregado
