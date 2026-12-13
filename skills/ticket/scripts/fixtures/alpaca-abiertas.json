@@ -1,0 +1,17 @@
+[
+  {
+    "id": "ejemplo-orden-1",
+    "symbol": "ZZAA",
+    "status": "filled",
+    "legs": [
+      {
+        "id": "ejemplo-pata-objetivo",
+        "status": "new"
+      },
+      {
+        "id": "ejemplo-pata-stop",
+        "status": "held"
+      }
+    ]
+  }
+]

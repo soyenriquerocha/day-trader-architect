@@ -1,0 +1,16 @@
+{
+  "name": "day-trader-architect",
+  "owner": {
+    "name": "Enrique Rocha",
+    "url": "https://www.tododeia.com"
+  },
+  "description": "Day Trader Architect: tu copiloto de day trading en modo papel para Claude Code (plan, riesgo, simulador, ticket con tres puertas). No es asesoría financiera. EN: a paper-mode day-trading copilot for Claude Code. Not financial advice.",
+  "plugins": [
+    {
+      "name": "day-trader-architect",
+      "source": "./",
+      "description": "Te entrevista y arma en tu proyecto tu copiloto de day trading: plan por operación, gestor de riesgo, simulador y bitácora que aprende. Modo papel por defecto. No es asesoría financiera.",
+      "category": "productivity"
+    }
+  ]
+}

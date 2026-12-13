@@ -1,0 +1,32 @@
+{
+  "ZZAA": {
+    "precio": 41.13,
+    "hora_ny": "11:30",
+    "fecha_ny": "2026-12-14",
+    "cierre_previo": 40.84
+  },
+  "ZZAB": {
+    "precio": 18.64,
+    "hora_ny": "11:30",
+    "fecha_ny": "2026-12-14",
+    "cierre_previo": 18.31
+  },
+  "ZZAC": {
+    "precio": 63.56,
+    "hora_ny": "11:30",
+    "fecha_ny": "2026-12-14",
+    "cierre_previo": 62.88
+  },
+  "ZZAD": {
+    "precio": 27.57,
+    "hora_ny": "11:30",
+    "fecha_ny": "2026-12-14",
+    "cierre_previo": 27.61
+  },
+  "ZZAE": {
+    "precio": 9.17,
+    "hora_ny": "11:30",
+    "fecha_ny": "2026-12-14",
+    "cierre_previo": 9.07
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "day-trader-architect",
+  "displayName": "Day Trader Architect",
+  "version": "1.0.0",
+  "description": "Te entrevista y arma en tu proyecto tu copiloto de day trading: plan por operación, gestor de riesgo, simulador y bitácora que aprende. Modo papel por defecto. No es asesoría financiera.",
+  "author": {
+    "name": "Enrique Rocha",
+    "url": "https://www.tododeia.com"
+  },
+  "homepage": "https://github.com/soyenriquerocha/day-trader-architect",
+  "repository": "https://github.com/soyenriquerocha/day-trader-architect",
+  "license": "MIT",
+  "keywords": [
+    "tododeia",
+    "claude-code",
+    "agentes",
+    "trading",
+    "day-trading",
+    "modo-papel",
+    "riesgo"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "data.alpaca.markets",
+      "paper-api.alpaca.markets",
+      "api.alpaca.markets",
+      "www.sec.gov",
+      "data.sec.gov",
+      "disclosures-clerk.house.gov",
+      "www.federalreserve.gov"
+    ]
+  }
+}

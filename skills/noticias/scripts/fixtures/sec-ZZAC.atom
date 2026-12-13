@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Avisos de ejemplo de Zeta Zafiro Corp</title>
+  <entry>
+    <title>8-K - Zeta Zafiro Corp (0009990003) (Filer)</title>
+    <link rel="alternate" type="text/html" href="https://ejemplo.invalid/sec/ZZAC/0009990003-26-000008-index.htm"/>
+    <summary type="html">&lt;b&gt;Filed:&lt;/b&gt; 2026-12-11 &lt;b&gt;AccNo:&lt;/b&gt; 0009990003-26-000008 &lt;b&gt;Size:&lt;/b&gt; 210 KB&lt;br&gt;Item 4.02: Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review&lt;br&gt;Item 9.01: Financial Statements and Exhibits</summary>
+    <updated>2026-12-11T08:15:00-05:00</updated>
+    <id>urn:ejemplo:ZZAC:0009990003-26-000008</id>
+  </entry>
+  <entry>
+    <title>8-K - Zeta Zafiro Corp (0009990003) (Filer)</title>
+    <link rel="alternate" type="text/html" href="https://ejemplo.invalid/sec/ZZAC/0009990003-26-000002-index.htm"/>
+    <summary type="html">&lt;b&gt;Filed:&lt;/b&gt; 2026-10-02 &lt;b&gt;AccNo:&lt;/b&gt; 0009990003-26-000002 &lt;b&gt;Size:&lt;/b&gt; 210 KB&lt;br&gt;Item 8.01: Other Events</summary>
+    <updated>2026-10-02T08:00:00-04:00</updated>
+    <id>urn:ejemplo:ZZAC:0009990003-26-000002</id>
+  </entry>
+</feed>

@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "hecho_el": "2026-12-14T15:55:00.000Z",
+  "fuente": "ejemplo",
+  "replicas": 2500,
+  "semilla": 7310,
+  "veredicto": "a-favor",
+  "frase": "Datos de ejemplo.",
+  "avisos": []
+}

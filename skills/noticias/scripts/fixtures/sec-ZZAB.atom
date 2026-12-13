@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Avisos de ejemplo de Zeta Zafiro Logística</title>
+  <entry>
+    <title>8-K - Zeta Zafiro Logística (0009990002) (Filer)</title>
+    <link rel="alternate" type="text/html" href="https://ejemplo.invalid/sec/ZZAB/0009990002-26-000017-index.htm"/>
+    <summary type="html"><![CDATA[<b>Filed:</b> 2026-12-11 <b>AccNo:</b> 0009990002-26-000017 Items 5.02]]></summary>
+    <updated>2026-12-11T09:05:00-05:00</updated>
+    <id>urn:ejemplo:ZZAB:0009990002-26-000017</id>
+  </entry>
+</feed>

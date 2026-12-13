@@ -1,0 +1,17 @@
+{
+  "slug": "day-trader-architect",
+  "nombre": "Day Trader Architect",
+  "kicker": "Architect · Day trading",
+  "titulo": ["Tu copiloto", "de trading"],
+  "acentoLinea": 1,
+  "lema": "Sales con un plan por operación, tu bitácora y modo papel. Las órdenes las das tú.",
+  "chips": ["Claude Code", "Modo papel", "Stop siempre", "Tres puertas"],
+  "motivo": "velas",
+  "en": {
+    "kicker": "Architect · Day trading",
+    "titulo": ["Your trading", "copilot"],
+    "acentoLinea": 0,
+    "lema": "Leave with a plan per trade, your journal and paper mode. You place the orders.",
+    "chips": ["Claude Code", "Paper mode", "Always a stop", "Three locks"]
+  }
+}

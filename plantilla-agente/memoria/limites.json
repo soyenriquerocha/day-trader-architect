@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "paper": true,
+  "require_stop": true,
+  "cuenta": { "moneda": "USD", "capital": «CAPITAL», "colchon_efectivo_pct": 5, "destino": "«DESTINO»" },
+  "permisos": { "cortos": false, "margen": false, "opciones": false, "cripto": false, "fraccionarias": false },
+  "riesgo": {
+    "por_operacion_pct": «RIESGO_PCT»,
+    "por_dia_pct": «PERDIDA_DIA_PCT»,
+    "posicion_max_pct": «POSICION_MAX_PCT»,
+    "r_minimo": «R_MINIMO»,
+    "operaciones_por_dia": «MAX_OPERACIONES_DIA»,
+    "pausa_tras_racha": { "perdidas_seguidas": 2, "minutos": 30 }
+  },
+  "horario": {
+    "zona_persona": "«ZONA_HORARIA»",
+    "entradas_desde": "«VENTANA_INICIO»",
+    "entradas_hasta": "«VENTANA_FIN»",
+    "minutos_antes_del_cierre": 15,
+    "tiempo_max_min": 120
+  },
+  "tamano": { "si_sin_ventaja": "mitad", "si_en_contra": "nada", "tras_mala_racha": "mitad" },
+  "real": { "operaciones_papel_minimas": 40, "confirmado_por_la_persona_el": null },
+  "pdt": { "cuenta_de_margen_eeuu": false, "verificado_el": null },
+  "bloqueados": []
+}

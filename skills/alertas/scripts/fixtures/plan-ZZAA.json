@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "hecho_el": "2026-12-14T15:52:00.000Z",
+  "fuente": "ejemplo",
+  "simbolo": "ZZAA",
+  "setup": "rango-inicial",
+  "entrada": 41.35,
+  "stop": 40.94,
+  "stop_tipo": "atr",
+  "objetivo": 42,
+  "r_objetivo": 1.6,
+  "riesgo_por_accion": 0.41,
+  "plano_a": "15:45",
+  "tiempo_max_min": 120,
+  "avisos": []
+}

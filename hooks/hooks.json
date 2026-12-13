@@ -1,0 +1,21 @@
+{
+  "description": "Guardia de Day Trader Architect. guardia.mjs: tus llaves no son para Claude (no se leen, no se buscan, no se imprimen); una orden al broker o al cuaderno, publicar o gastar pide tu aprobación y se niega sin persona delante; scraping de portales financieros y brokers, nunca. puertas.mjs: anota tu frase de sello cuando tú la tecleas, niega órdenes desde subagentes o en segundo plano, solo deja a ticket un permiso de un solo uso ante el comando exacto de la orden, niega tocar por la terminal la evidencia de las puertas, comprueba que una orden por un broker MCP sea la del ticket sellado y no deja aflojar memoria/limites.json ni el modo papel de .mcp.json. Es una red contra accidentes, no una caja fuerte. Las reglas del dominio viven en scripts/guardia-reglas.json.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep|Glob|Write|Edit|MultiEdit|NotebookEdit|mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia.mjs\"", "timeout": 10 },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/puertas.mjs\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/puertas.mjs\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

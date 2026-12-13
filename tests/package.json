@@ -1,0 +1,7 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "«node --test tests/» abre esta carpeta por su main (index.mjs), que carga todos los *.test.mjs.",
+  "main": "index.mjs",
+  "scripts": { "test": "node --test" }
+}

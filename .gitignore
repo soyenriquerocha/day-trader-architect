@@ -1,0 +1,9 @@
+# Llaves: nunca a git
+.env
+.env.*
+!.env.example
+# Dependencias y resultados locales
+node_modules/
+evals/results/
+# Sistema
+.DS_Store

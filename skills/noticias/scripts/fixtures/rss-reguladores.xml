@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Comunicados de ejemplo de un regulador</title>
+  <item>
+    <title><![CDATA[El regulador de ejemplo publica nueva guía sobre reportes de emisoras]]></title>
+    <link>https://ejemplo.invalid/regulador/comunicado-31</link>
+    <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Banco central de ejemplo mantiene la tasa de interés sin cambios</title>
+    <link>https://ejemplo.invalid/banco/comunicado-12</link>
+    <pubDate>Fri, 11 Dec 2026 19:00:00 GMT</pubDate>
+  </item>
+</channel></rss>

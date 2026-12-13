@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Avisos de ejemplo de Zeta Andina Corp</title>
+  <entry>
+    <title>8-K - Zeta Andina Corp (0009990001) (Filer)</title>
+    <link rel="alternate" type="text/html" href="https://ejemplo.invalid/sec/ZZAA/0009990001-26-000041-index.htm"/>
+    <summary type="html"><![CDATA[<b>Filed:</b> 2026-12-11 <b>AccNo:</b> 0009990001-26-000041 Items 2.02, 9.01]]></summary>
+    <updated>2026-12-11T16:31:00-05:00</updated>
+    <id>urn:ejemplo:ZZAA:0009990001-26-000041</id>
+  </entry>
+</feed>

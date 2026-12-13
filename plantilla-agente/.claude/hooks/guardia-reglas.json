@@ -1,0 +1,244 @@
+{
+  "nombre": "guardia",
+  "descripcion": "Reglas de Day Trader Architect: las de la serie Architect más las del dominio trading (órdenes al broker, límites, sellos, evidencia de las puertas, segundo plano, scraping de portales financieros). Las del dominio van primero. Los patrones son regex de JavaScript (sin distinguir mayúsculas). bash mira el comando; mcp mira «nombre argumentos-en-JSON»; escritura mira «ruta\\ntexto». bloquear_sin_variable va en true: un comando de efecto sin ARQ_SI=1 se niega. Lo que una regex no puede ver (segundo plano por run_in_background, subagentes, sellos, ventas contra cartera, límites que se aflojan con un Edit) lo revisa scripts/puertas.mjs.",
+  "variable_si": "ARQ_SI",
+  "bloquear_sin_variable": true,
+  "pedir_si": [
+    {
+      "id": "ticket-orden",
+      "tipo": "bash",
+      "patron": "^(?!\\s*(?:cat|head|tail|grep|egrep|fgrep|rg|wc|ls|less|diff|stat|nl)\\s[^;&|><$`\\n]*$)(?=[\\s\\S]*ticket\\.mjs)(?![\\s\\S]*ticket\\.mjs['\"]?\\s+(?:mostrar|resultado|bitacora|--help)(?:\\s[^;&|><$`\\n]*)?$)",
+      "motivo": "Esto corre ticket.mjs de una forma que puede mandar, cerrar o cancelar una orden (en tu broker o en tu cuaderno de papel). Solo sale con riesgo en PASA, tu frase de sello y tu aprobación aquí. Cuenta cualquier forma de escribirlo (comillas, opciones antes o después, el subcomando en una variable); solo leer el archivo o mostrar/resultado/bitacora no preguntan."
+    },
+    {
+      "id": "broker-orden-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate|lookup|find|view|stream))\\S*?(?:(?:(?<=__)|[_-]|(?<=place|submit|new|post|create|cancel|close|replace|modify|amend|execute|send|update|exit|delete))(?:orders?|positions?|trades?|trading|liquidat)|(?:(?<=__)|[_-])(?:buy|sell)s?(?=[_-]|\\s|stock|share|order|now|market|limit))\\S*(?=\\s)",
+      "motivo": "Esta herramienta puede mandar, cambiar, cancelar o cerrar una orden o posición en tu broker (cualquier broker y cualquier nombre: place_order, placeOrder, buy_stock, execute_trade, orders_post, close_position…). Apruébala solo si es la del ticket que acabas de sellar."
+    },
+    {
+      "id": "broker-lista-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?:create|update|delete|add_asset_to|remove_asset_from)_watchlist\\S*(?=\\s)",
+      "motivo": "Esta herramienta cambia una lista de seguimiento dentro de tu cuenta del broker."
+    },
+    {
+      "id": "limites-escritura",
+      "tipo": "escritura",
+      "patron": "^[^\\n]*memoria\\/limites\\.json\\n",
+      "motivo": "Esto cambia memoria/limites.json, tus límites de riesgo. El agente solo puede proponerte apretarlos; apruébalo solo si tú lo pediste."
+    },
+    {
+      "id": "vercel",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])vercel(?![\\w.-])(?!\\s+(?:--version|-v|whoami|login|logout|help|--help|dev|ls|list|inspect|logs|link|pull|env)\\b)",
+      "motivo": "Desplegar en Vercel publica tu sitio en internet."
+    },
+    {
+      "id": "railway-up",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:railway|@railway\\/cli\\S*)\\s+(?:-\\S+\\s+)*(?:up|deploy|redeploy|down)\\b",
+      "motivo": "Desplegar en Railway publica tu servicio en internet y puede costar."
+    },
+    {
+      "id": "fly-deploy",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:fly|flyctl)\\s+(?:-\\S+\\s+)*(?:deploy|launch|destroy|scale|apps\\s+destroy|machines?\\s+run)\\b",
+      "motivo": "Desplegar en Fly publica tu app en internet y puede costar."
+    },
+    {
+      "id": "netlify-deploy",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])netlify\\s+(?:-\\S+\\s+)*deploy\\b",
+      "motivo": "Desplegar en Netlify publica tu sitio en internet."
+    },
+    {
+      "id": "gh-release",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])gh\\s+(?:-\\S+\\s+)*release\\s+(?:create|upload|edit|delete)\\b",
+      "motivo": "Una release de GitHub se publica para todo el que siga el repo."
+    },
+    {
+      "id": "npm-publish",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:npm|pnpm|yarn(?:\\s+npm)?|bun)\\s+(?:-\\S+\\s+)*publish\\b",
+      "motivo": "Publicar un paquete en npm es público y no se puede despublicar del todo."
+    },
+    {
+      "id": "docker-push",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:docker|podman)\\s+(?:-\\S+\\s+)*(?:(?:image\\s+)?push\\b|(?:buildx\\s+)?build\\b[^;&|\\n]*\\s--push\\b|compose\\s+(?:-\\S+\\s+)*push\\b)",
+      "motivo": "Subir una imagen a un registro la publica (y a veces es pública)."
+    },
+    {
+      "id": "tunel",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:ngrok|cloudflared|localtunnel|lt\\s+--port)\\b",
+      "motivo": "Un túnel abre tu computadora a internet."
+    },
+    {
+      "id": "mcp-efecto",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate)_)\\S*?(?:(?<=__)|_)(?:posts_create|publish|send|reply|forward|messages_send|create_campaign|create_ad|activate|boost|cross_post|order|purchase|pay|charge|transfer|submit|enviar|publicar|pagar|comprar)(?=[_\\s])",
+      "motivo": "Esta herramienta publica, manda o reenvía un mensaje, crea o activa una campaña o un anuncio (gasta dinero), paga, hace un pedido o envía algo en tu nombre."
+    }
+  ],
+  "negar_siempre": [
+    {
+      "id": "broker-masivo-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?:\\w*?[_-])?(?:(?:close|cancel|liquidate|exit|sell)[_-]?all|flatten)\\S*(?=\\s)",
+      "motivo": "Cerrar o cancelar todo de un golpe no se hace desde el agente: cada orden se cierra o cancela una por una, con su ticket. Si es una emergencia, hazlo tú en la app de tu broker."
+    },
+    {
+      "id": "broker-derivados-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?:\\w*?[_-])?(?:place|submit|create|replace|exercise|do[_-]?not[_-]?exercise|buy|sell)[_-]?\\S*(?:option|crypto|future|forex)\\S*(?=\\s)",
+      "motivo": "Opciones, cripto, futuros y divisas están fuera de este agente: solo acciones y ETF de EE.UU., en largo."
+    },
+    {
+      "id": "broker-cuenta-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?:update_account_config|create_locate)\\S*(?=\\s)",
+      "motivo": "El agente no cambia la configuración de tu cuenta del broker ni pide préstamos de acciones para vender en corto."
+    },
+    {
+      "id": "broker-corto-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?:\\w*?[_-])?(?:place|submit|create|send|buy|sell)\\S*\\s[\\s\\S]*\"(?:side|action|order_?side)\"\\s*:\\s*\"(?:sell[_-]?short|short(?:[_-]?sell)?|sell[_-]to[_-]open)\\\"",
+      "motivo": "Vender en corto está apagado: este agente solo abre posiciones largas. Una venta común (side «sell») la revisa el hook de puertas contra tu cartera y tu ticket sellado."
+    },
+    {
+      "id": "broker-api-directo",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:\\bcurl\\b|\\bwget\\b|\\bhttpie\\b|\\bhttp\\s|\\bxh\\s|fetch\\(|urllib|requests\\.|http\\.client|Invoke-WebRequest))(?=[\\s\\S]*(?:(?:paper-api|(?<![\\w.-])api)\\.alpaca\\.markets|api\\.ibkr\\.com|api\\.tradier\\.com|api\\.schwabapi\\.com|api\\.tastyworks\\.com))",
+      "motivo": "No se llama a la API del broker a mano. Las órdenes solo salen por la skill ticket, con sus tres puertas."
+    },
+    {
+      "id": "orden-segundo-plano",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*ticket\\.mjs['\"]?(?:\\s+(?:\"[^\"\\n]*\"|'[^'\\n]*'|[^\\s;&|<>\"']+))*?\\s+['\"]?(?:enviar|cerrar|cancelar)['\"]?(?=$|[\\s;&|)<>]))(?=[\\s\\S]*(?:\\bnohup\\b|\\bsetsid\\b|\\bdisown\\b|\\bcrontab\\b|\\blaunchctl\\b|\\bat\\s+\\S|\\bbatch\\b|\\bscreen\\b|\\btmux\\b|\\bwatch\\b|\\bwhile\\b|\\bfor\\b|\\buntil\\b|\\bxargs\\b|\\bparallel\\b|\\btimeout\\b|(?<![&>])&(?![&>\\d])|[;|]|&&))",
+      "motivo": "Una orden nunca sale en segundo plano, en bucle, encadenada con otros comandos ni programada: solo en primer plano, una a la vez, contigo delante."
+    },
+    {
+      "id": "modo-real-bash",
+      "tipo": "bash",
+      "patron": "ALPACA_PAPER_TRADE\\s*=\\s*[\"']?(?:false|0|no)\\b",
+      "motivo": "Pasar a dinero real lo haces tú, a mano, en tu .env y en memoria/limites.json. El agente no cambia ese interruptor."
+    },
+    {
+      "id": "modo-real-escritura",
+      "tipo": "escritura",
+      "patron": "^[\\s\\S]*ALPACA_PAPER_TRADE[\"']?\\s*[:=]\\s*[\"']?(?:false|0|no)\\b",
+      "motivo": "Pasar a dinero real lo haces tú, a mano. El agente no escribe ALPACA_PAPER_TRADE en false en ningún archivo."
+    },
+    {
+      "id": "modo-mcp-escritura",
+      "tipo": "escritura",
+      "patron": "^[^\\n]*\\.mcp\\.json\\n[\\s\\S]*(?:ALPACA_PAPER_TRADE[^\\n]*(?:false|\\b0\\b|\\bno\\b)|ALPACA_TOOLSETS[^\\n]*trading|:-\\s*(?:false|0|no)\\s*\\})",
+      "motivo": "En .mcp.json el agente no pone ALPACA_PAPER_TRADE en false ni agrega el grupo trading a ALPACA_TOOLSETS: eso lo decides tú, a mano. (El hook de puertas además compara el antes y el después de cada edición de .mcp.json.)"
+    },
+    {
+      "id": "modo-mcp-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*\\.mcp\\.json)(?=[\\s\\S]*(?:\\bsed\\s+(?:-\\S+\\s+)*-i|\\bperl\\s+-\\S*i|\\btee\\b|\\bmv\\b|\\bcp\\b|\\brm\\b|\\brmdir\\b|\\bunlink\\b|\\btruncate\\b|\\bdd\\b|\\bln\\b|\\brsync\\b|\\bnode\\s+(?:-e|--eval|-p)\\b|\\bpython3?\\s+-c\\b|\\bruby\\s+-e\\b|\\s-delete\\b|>>?(?!\\s*&\\d)(?!\\s*\\/dev\\/null\\b)))",
+      "motivo": ".mcp.json no se edita por la terminal: ahí están el modo papel y los permisos del conector del broker."
+    },
+    {
+      "id": "limites-aflojar",
+      "tipo": "escritura",
+      "patron": "^[^\\n]*memoria\\/limites\\.json\\n[\\s\\S]*(?:\"paper\"\\s*:\\s*false|\"require_stop\"\\s*:\\s*false|\"(?:cortos|margen|opciones|cripto)\"\\s*:\\s*true)",
+      "motivo": "El agente no afloja tus límites: no apaga el modo papel ni el stop obligatorio, y no enciende cortos, margen, opciones ni cripto. Si lo decides, edita memoria/limites.json tú, a mano."
+    },
+    {
+      "id": "limites-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:limites\\.json|limit[^\\s\\/;&|]*[*?\\[]))(?=[\\s\\S]*(?:\\bsed\\s+(?:-\\S+\\s+)*-i|\\bperl\\s+-\\S*i|\\btee\\b|\\bmv\\b|\\bcp\\b|\\brm\\b|\\brmdir\\b|\\bunlink\\b|\\btruncate\\b|\\bdd\\b|\\bln\\b|\\brsync\\b|\\bnode\\s+(?:-e|--eval|-p)\\b|\\bpython3?\\s+-c\\b|\\bruby\\s+-e\\b|\\s-delete\\b|>>?(?!\\s*&\\d)(?!\\s*\\/dev\\/null\\b)))",
+      "motivo": "memoria/limites.json no se edita por la terminal, tampoco con cd, por su nombre suelto ni con comodines. Los cambios se proponen como archivo completo y los apruebas tú."
+    },
+    {
+      "id": "sello-escritura",
+      "tipo": "escritura",
+      "patron": "^[^\\n]*aprobaciones\\.jsonl\\n",
+      "motivo": "El archivo de sellos solo lo escribe el hook con lo que tú tecleaste. Claude no puede escribir un «sí» por ti."
+    },
+    {
+      "id": "sello-bash",
+      "tipo": "bash",
+      "patron": "^(?!\\s*(?:cat|tail|head|wc|ls|stat)\\s[^;&|><*?\\[]*$)[\\s\\S]*(?:aprobaciones\\.jsonl|aprob[^\\s\\/;&|]*[*?\\[{]|permiso-orden|permis[^\\s\\/;&|]*[*?\\[{])",
+      "motivo": "El archivo de sellos y el permiso del hook solo se leen. Claude no puede escribir ni borrar un «sí» por ti, tampoco con comodines (aprob*)."
+    },
+    {
+      "id": "pruebas-variable",
+      "tipo": "bash",
+      "patron": "(?:^|[\\s;&|(])(?:export\\s+)?ARQ_PRUEBAS\\s*=",
+      "motivo": "ARQ_PRUEBAS es solo para el arnés de pruebas del plugin (deja usar reloj falso y respuestas de ejemplo). Claude no la pone nunca."
+    },
+    {
+      "id": "evidencia-escritura",
+      "tipo": "escritura",
+      "patron": "^[^\\n]*trabajo\\/(?:estado\\/[^\\n]*|(?:[^\\n]*\\/)?(?:riesgo|orden|ticket)-[^\\/\\n]*\\.json)\\n",
+      "motivo": "Las revisiones de riesgo, las órdenes, los tickets y todo trabajo/estado/ (cartera, operaciones, sellos) solo los escriben los scripts. Claude no los crea ni los edita a mano: así una puerta no se puede falsificar."
+    },
+    {
+      "id": "evidencia-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*trabajo\\/(?:estado\\/|[^\\s;&|'\"]*(?:riesgo|orden|ticket)-[^\\s;&|'\"]*\\.json))(?:(?=[\\s\\S]*(?:\\bsed\\s+(?:-\\S+\\s+)*-i|\\bperl\\s+-\\S*i|\\btee\\b|\\bmv\\b|\\bcp\\b|\\brm\\b|\\btruncate\\b|\\bdd\\b|\\bnode\\s+(?:-e|--eval|-p)\\b|\\bpython3?\\s+-c\\b|\\bruby\\s+-e\\b))|(?=[\\s\\S]*>>?\\s*[\"']?[^\\s;&|]*trabajo\\/))",
+      "motivo": "Las revisiones de riesgo, las órdenes, los tickets y trabajo/estado/ no se tocan por la terminal: solo los escriben los scripts de las skills."
+    },
+    {
+      "id": "evidencia-indirecta-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:\\bcd\\s+[\"']?[^\\s;&|]*(?:memoria|trabajo)|(?:^|[\\s\"'\\/=*])(?:aprob|riesgo-|orden-|ticket-|permiso|cartera|operaciones)[^\\s\\/;&|]*))(?=[\\s\\S]*(?:\\bsed\\s+(?:-\\S+\\s+)*-i|\\bperl\\s+-\\S*i|\\btee\\b|\\bmv\\b|\\bcp\\b|\\brm\\b|\\brmdir\\b|\\bunlink\\b|\\btruncate\\b|\\bdd\\b|\\bln\\b|\\brsync\\b|\\bnode\\s+(?:-e|--eval|-p)\\b|\\bpython3?\\s+-c\\b|\\bruby\\s+-e\\b|\\s-delete\\b|>>?(?!\\s*&\\d)(?!\\s*\\/dev\\/null\\b)))",
+      "motivo": "Las revisiones de riesgo, las órdenes, los tickets, los sellos, el permiso, la cartera y las operaciones no se tocan por la terminal, tampoco entrando con cd ni nombrándolos por su nombre suelto o con comodines: solo los escriben los scripts de las skills."
+    },
+    {
+      "id": "evidencia-borrar-bash",
+      "tipo": "bash",
+      "patron": "(?:\\brm\\b|\\bmv\\b|\\brmdir\\b|\\bunlink\\b|\\bfind\\b[^;&|\\n]*\\s-delete\\b)[^;&|\\n]*(?:^|[\\s\"'\\/=])(?:trabajo|memoria)(?=$|[\\s\\/\"';&|)])",
+      "motivo": "trabajo/ y memoria/ no se borran ni se mueven desde el agente: ahí viven tus pérdidas del día, el conteo de operaciones, los sellos y tus límites. Si de verdad quieres limpiarlos, hazlo tú, a mano."
+    },
+    {
+      "id": "scraping-finanzas-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver|--headless|headless_?(?:shell|chrome)|(?:curl|wget|http|httpie)\\b[^\\n]*?(?:\\s-b\\s|\\s--cookie|--load-cookies|\\bcookie:|\\bcookies?\\.txt)))(?=[\\s\\S]*(?:finance\\.yahoo\\.com|tradingview\\.com|finviz\\.com|investing\\.com|stocktwits\\.com|efdsearch\\.senate\\.gov|robinhood\\.com|app\\.alpaca\\.markets))",
+      "motivo": "Automatizar un navegador o usar tus cookies sobre portales financieros, la app de un broker o el buscador del Senado va contra sus términos. Los datos entran por una API oficial con tu llave, por archivos públicos o porque tú los pegas."
+    },
+    {
+      "id": "scraping-finanzas-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:playwright|puppeteer|browser|chrome|selenium|scrap|crawl|firecrawl|apify)\\S*\\s[\\s\\S]*(?:finance\\.yahoo\\.com|tradingview\\.com|finviz\\.com|investing\\.com|stocktwits\\.com|efdsearch\\.senate\\.gov|robinhood\\.com|app\\.alpaca\\.markets)",
+      "motivo": "Abrir portales financieros, la app de un broker o el buscador del Senado con un navegador automático o un scraper va contra sus términos. Usa la API oficial con tu llave o lo que tú exportas."
+    },
+    {
+      "id": "scraping-finanzas-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer))(?=[\\s\\S]*(?:finance\\.yahoo\\.com|tradingview\\.com|finviz\\.com|investing\\.com|stocktwits\\.com|efdsearch\\.senate\\.gov|robinhood\\.com|app\\.alpaca\\.markets))",
+      "motivo": "No escribas código que automatice un navegador sobre portales financieros, brokers o el buscador del Senado. Usa APIs oficiales con la llave de la persona o archivos públicos."
+    },
+    {
+      "id": "datos-no-oficiales",
+      "tipo": "bash",
+      "patron": "query[12]\\.finance\\.yahoo\\.com|stooq\\.com\\/q\\/",
+      "motivo": "Ese es un endpoint no oficial de precios. Los precios entran por Alpaca Market Data con tu llave, por un CSV que tú exportas o por un conector que tú conectaste."
+    },
+    {
+      "id": "scraping-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver|--headless|headless_?(?:shell|chrome)|(?:curl|wget|http|httpie)\\b[^\\n]*?(?:\\s-b\\s|\\s--cookie|--load-cookies|\\bcookie:|\\bcookies?\\.txt)))(?=[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl))",
+      "motivo": "Automatizar un navegador (Playwright, Puppeteer, Selenium, Chrome --headless) o usar curl con tus cookies sobre Instagram, YouTube, LinkedIn o Google Maps va contra sus Términos de Servicio y puede costarte la cuenta. Los datos entran por lo que tú pegas o exportas, por la API oficial con tu propia llave, o por un conector MCP que tú conectaste."
+    },
+    {
+      "id": "scraping-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:playwright|puppeteer|browser|chrome|selenium|scrap|crawl|firecrawl|apify)\\S*\\s[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl)",
+      "motivo": "Abrir Instagram, YouTube, LinkedIn o Google Maps con un navegador automático o un scraper va contra sus Términos de Servicio y puede costarte la cuenta. Usa lo que tú exportas, la API oficial con tu llave, o un conector oficial."
+    },
+    {
+      "id": "scraping-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver))(?=[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl))",
+      "motivo": "No escribas código que automatice un navegador sobre Instagram, YouTube, LinkedIn o Google Maps: va contra sus Términos de Servicio. Usa exportaciones, la API oficial con la llave de la persona, o un conector MCP oficial."
+    }
+  ]
+}

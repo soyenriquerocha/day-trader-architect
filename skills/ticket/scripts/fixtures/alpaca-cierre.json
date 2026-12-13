@@ -1,0 +1,10 @@
+{
+  "id": "ejemplo-cierre-1",
+  "symbol": "ZZAA",
+  "side": "sell",
+  "type": "market",
+  "status": "filled",
+  "filled_qty": "48",
+  "filled_avg_price": "41.71",
+  "filled_at": "2026-12-14T16:22:00Z"
+}

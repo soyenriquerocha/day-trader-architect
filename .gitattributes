@@ -1,0 +1,8 @@
+# Zip limpio: las pruebas, los evals y la CI no viajan a quien instala el plugin.
+/evals/ export-ignore
+/tests/ export-ignore
+/.github/ export-ignore
+/.gitattributes export-ignore
+# Finales de línea uniformes (los scripts corren igual en macOS, Linux y Windows).
+* text=auto eol=lf
+*.png binary

@@ -1,0 +1,24 @@
+{
+  "id": "ejemplo-orden-1",
+  "client_order_id": "ejemplo",
+  "symbol": "ZZAA",
+  "status": "filled",
+  "filled_qty": "48",
+  "filled_avg_price": "41.38",
+  "filled_at": "2026-12-14T15:12:00Z",
+  "order_class": "bracket",
+  "legs": [
+    {
+      "id": "ejemplo-pata-objetivo",
+      "type": "limit",
+      "status": "filled",
+      "filled_avg_price": "42.00",
+      "filled_at": "2026-12-14T17:04:00Z"
+    },
+    {
+      "id": "ejemplo-pata-stop",
+      "type": "stop",
+      "status": "canceled"
+    }
+  ]
+}

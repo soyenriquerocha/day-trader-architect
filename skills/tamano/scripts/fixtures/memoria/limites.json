@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "paper": true,
+  "require_stop": true,
+  "cuenta": { "moneda": "USD", "capital": 8000, "colchon_efectivo_pct": 5, "destino": "cuaderno" },
+  "permisos": { "cortos": false, "margen": false, "opciones": false, "cripto": false, "fraccionarias": false },
+  "riesgo": { "por_operacion_pct": 0.5, "por_dia_pct": 1.5, "posicion_max_pct": 25, "r_minimo": 1.3, "operaciones_por_dia": 3,
+              "pausa_tras_racha": { "perdidas_seguidas": 2, "minutos": 30 } },
+  "horario": { "zona_persona": "America/Bogota", "entradas_desde": "09:40", "entradas_hasta": "11:30",
+               "minutos_antes_del_cierre": 15, "tiempo_max_min": 120 },
+  "tamano": { "si_sin_ventaja": "mitad", "si_en_contra": "nada", "tras_mala_racha": "mitad" },
+  "real": { "operaciones_papel_minimas": 40, "confirmado_por_la_persona_el": null },
+  "pdt": { "cuenta_de_margen_eeuu": false, "verificado_el": null },
+  "bloqueados": []
+}

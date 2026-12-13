@@ -1,0 +1,40 @@
+# Compuerta: lo que tiene que pasar antes de publicar (CONVENCIONES §7, pasos 1 y 2).
+# Sin acciones de terceros salvo checkout y setup-node, sin dependencias que mantener.
+name: compuerta
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  compuerta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pruebas (node --test tests/)
+        run: node --test tests/
+
+      - name: Manifiestos del plugin (claude plugin validate)
+        continue-on-error: false
+        run: |
+          # Si la CLI no se puede bajar, la compuerta falla: un verde que no validó nada no sirve.
+          npx -y @anthropic-ai/claude-code@latest plugin validate .
+
+      - name: Frontmatter de las skills (opcional)
+        run: |
+          # Solo corre si el repo trae su propio revisor de frontmatter.
+          if [ -f scripts/revisar-frontmatter.mjs ]; then
+            node scripts/revisar-frontmatter.mjs
+          else
+            echo "Sin scripts/revisar-frontmatter.mjs: se salta."
+          fi

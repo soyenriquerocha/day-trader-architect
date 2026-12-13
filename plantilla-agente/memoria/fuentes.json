@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "alpaca_titulares": true,
+  "sec": true,
+  "rss": [
+    { "nombre": "SEC · comunicados de prensa", "url": "https://www.sec.gov/news/pressreleases.rss" },
+    { "nombre": "Reserva Federal · comunicados de prensa", "url": "https://www.federalreserve.gov/feeds/press_all.xml" }
+  ]
+}
