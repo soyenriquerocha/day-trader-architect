@@ -6,7 +6,7 @@ Todo cambio que notes va aquí, en español y en palabras simples. Formato:
 ## [1.0.1] · 2026-12-13
 
 ### Cambiado
-- Portada nueva con el estilo del Maratón Claude 2026: el nombre del producto en grande («Day Trader Architect»), el color
+- Portada nueva con el estilo de tododeia: el nombre del producto en grande («Day Trader Architect»), el color
   de la herramienta, los íconos 3D y el monito de tododeia. Una sola portada sirve para tema claro y oscuro, con versión
   quieta para quien pidió menos movimiento.
 - El README ahora explica con imágenes: la conversación de ejemplo, cómo funciona en 5 pasos, la carpeta que te arma,
