@@ -237,6 +237,8 @@ const RE_ARMA_POR_PARTES = /["'`]\s*\+\s*["'`]|\.join\(|fromCharCode|atob\(|Buff
 const RE_LEE_ARCHIVOS = /readFile|createReadStream|open\(|fs\.|pathlib|read_text|File\.read|\bcat\b|require\(|import\(/i;
 
 const segmentos = (c) => partirFueraDeComillas(c, /\|\||&&|[;|&\n]/);
+/** Palabras de un comando sin partir lo que va entre comillas (`"def main"` es una sola). */
+const palabrasConComillas = (seg) => seg.match(/(?:"(?:[^"\\]|\\.)*"|'[^']*'|[^\s"'])+/g) ?? [];
 
 /**
  * Una fila de opciones (`-a`, `--b=c`, `--d e`). Sin ambigüedad a propósito: cada texto se lee de una sola forma y un
@@ -370,7 +372,9 @@ export function revisarComando(comando, cwd, profundidad = 0) {
     while (i < palabras.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(palabras[i])) i++;
     const verbo = (palabras[i] ?? "").replace(/^.*\//, "").toLowerCase();
     if (/^(grep|egrep|fgrep|rg|ag|ack|find)$/.test(verbo) && RE_BUSCA_LLAVES.test(seg)) return "No busques llaves o tokens en el disco.";
-    const busqueda = revisarBusqueda(palabras, i, verbo, cwd);
+    // Para las búsquedas, las palabras respetan comillas: `grep -rn "def main" src/` tiene tres argumentos, no cuatro
+    // (partir por espacios dejaba un pedazo vacío que se leía como la carpeta actual).
+    const busqueda = revisarBusqueda(palabrasConComillas(seg), i, verbo, cwd);
     if (busqueda) return busqueda;
     if (VERBOS_PELIGROSOS.has(verbo)) return "No vuelques el entorno ni ejecutes código indirecto: puede traer las llaves.";
     // jq y awk son normales (`jq . x.json`, `awk '{print $1}'`): solo se frenan si tocan el entorno.

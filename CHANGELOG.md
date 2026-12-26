@@ -3,6 +3,12 @@
 Todo cambio que notes va aquí, en español y en palabras simples. Formato:
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones [semver](https://semver.org/lang/es/).
 
+## [1.0.2] · 2026-12-25
+
+### Arreglado
+- La guardia ya no frena una búsqueda en tu código cuando la frase termina en espacio (`grep -rn "def " src/`): la
+  confundía con buscar en toda la carpeta. Lo que toca tu archivo de llaves se sigue frenando.
+
 ## [1.0.1] · 2026-12-13
 
 ### Cambiado
